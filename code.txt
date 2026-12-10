@@ -1,1 +1,93 @@
+import React from 'react';
+import { useState } from 'react';
+
+function App() {
+  const [inpValue, setInpValue] = useState("");
+  const [inpId, setInpId] = useState(0);
+  const [editIndex, setEditIndex] = useState(0);
+  const [stored, setStored] = useState([]);
+  const [srInp, setSrInp] = useState("");
+  const [sStored, setSstored] = useState([]);
+
+  const handleSubmit = () => {
+    if (inpValue.trim() !== "" && inpValue !== "") {
+      setStored([...stored, { id: inpId, value: inpValue }]);
+      setInpId(inpId + 1);
+      setInpValue("");
+      const r = stored
+      setSstored(r);
+    setSrInp("");
+    }
+  }
+  const handleSearch = () => {
+    if (srInp.trim() !== "" && srInp !== "") {
+      const s = stored.filter((item) => (
+        item.value.toLowerCase().includes(srInp.toLowerCase())
+      ));
+      setSstored(s);
+    }
+  }
+
+
+  const handleEdit = (i) => {
+    setInpValue(i.value);
+    setEditIndex(i.id);
+  }
+
+  const handleEditSubmit = () => {
+    const updated = stored.map((item) => (
+      (item.id === editIndex) ? { ...item, value: inpValue } : item
+    ))
+    setStored(updated);
+    setSstored(updated);
+    setSrInp("");
+    setEditIndex(0);
+  }
+
+
+  const handleDelete = (id) => {
+    const upd = stored.filter((item) => item.id !== id);
+    setStored(upd);
+    setSstored(upd);
+    setSrInp("");
+
+  }
+
+  return (
+    <div>
+      <input value={inpValue} onChange={(e) => setInpValue(e.target.value)} />
+      <button onClick={() => handleSubmit()}>Submit</button>
+      <button onClick={() => handleEditSubmit()}>Update</button>
+
+
+
+      <ul>
+        {stored.length > 0 && stored.length != 0 ? (stored.map((item, index) => (
+          <li key={index}>ID:{item.id}, Value:{item.value}
+            <button onClick={() => handleEdit(item)}>Edit</button>
+            <button onClick={() => handleDelete(item.id)}>Delete</button>
+          </li>
+        )
+
+        )) : (<></>)}
+      </ul>
+
+      <input value={srInp} onChange={(e) => setSrInp(e.target.value)} ></input>
+      <button onClick={() => handleSearch()}>Search</button>
+
+      <ul>
+        {sStored.length > 0 && sStored.length != 0 ? (sStored.map((item, index) => (
+          <li key={index}>ID:{item.id}, Value:{item.value}
+          </li>
+        )
+
+        )) : (<>No data found</>)}
+      </ul>
+
+
+    </div>
+  )
+}
+
+export default App
 
